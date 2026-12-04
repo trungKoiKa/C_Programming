@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdbool.h>
+int z = 1;
+int main()
+{
+    int t; scanf("%d", &t);
+
+    while(t--){
+        int n;
+        scanf("%d", &n);
+        int a[n];
+        int cnt[100001] = {0};
+        for (int i = 0; i < n; i++)
+        {
+            scanf("%d", &a[i]);
+            cnt[a[i]]++;
+        }
+        printf("Test %d:\n", z++);
+        for (int i = 0; i < n; i++)
+        {
+            if (cnt[a[i]] != 0)
+            {
+                printf("%d xuat hien %d lan\n", a[i], cnt[a[i]]);
+                cnt[a[i]] = 0;
+            }
+        }
+    }
+}
